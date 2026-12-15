@@ -261,6 +261,8 @@ on boot
 # Camera
      chown camera camera /sys/class/camera/flash/front_flash
      chown camera camera /sys/class/camera/flash/rear_flash
+     chmod 0666 /sys/class/camera/flash/front_flash
+     chmod 0666 /sys/class/camera/flash/rear_flash
      chown camera camera /sys/class/camera/front/front_camfw
      chown camera camera /sys/class/camera/front/front_camfw_full
      chown camera camera /sys/class/camera/front/front_camtype
