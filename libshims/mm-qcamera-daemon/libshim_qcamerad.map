@@ -1,0 +1,32 @@
+LIBC {
+  global:
+    ioctl;
+    pthread_mutex_destroy;
+    _ZN7android9CallStackC1EPKci;
+    _ZN7android9CallStackC2EPKci;
+    _ZN7android9CallStackD1Ev;
+    _ZN7android9CallStackD2Ev;
+    _ZN7android10InputQueue11finishEventEPNS_10InputEventEb;
+    _ZN7android10InputQueue12attachLooperEPNS_6LooperEiPFiiiPvES3_;
+    _ZN7android10InputQueue12detachLooperEv;
+    _ZN7android10InputQueue16preDispatchEventEPNS_10InputEventE;
+    _ZN7android10InputQueue8getEventEPPNS_10InputEventE;
+    _ZN7android10InputQueue9hasEventsEv;
+    _ZN7android29android_NativeActivity_finishEP15ANativeActivity;
+    _ZN7android36android_NativeActivity_hideSoftInputEP15ANativeActivityi;
+    _ZN7android36android_NativeActivity_showSoftInputEP15ANativeActivityi;
+    _ZN7android36android_view_Surface_getNativeWindowEP7_JNIEnvP8_jobject;
+    _ZN7android37android_NativeActivity_setWindowFlagsEP15ANativeActivityii;
+    _ZN7android38android_NativeActivity_setWindowFormatEP15ANativeActivityi;
+    _ZN7android15PermissionCache15checkPermissionERKNS_8String16Eij;
+    _Z35eglQueryStringImplementationANDROIDPvi;
+    _ZN7android13AppOpsManagerC1Ev;
+    _ZN7android13AppOpsManager18permissionToOpCodeERKNS_8String16E;
+    _ZN7android21IPermissionController11asInterfaceERKNS_2spINS_7IBinderEEE;
+    utf8_to_utf16_n;
+};
+
+LIBC_PRIVATE {
+  global:
+    android_getaddrinfofornet;
+};

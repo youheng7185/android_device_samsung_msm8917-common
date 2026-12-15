@@ -1,6 +1,14 @@
 cc_library {
    name: "libshim_qcamerad",
    srcs: ["shim.c"],
-   shared_libs: ["liblog"],
+   version_script: "libshim_qcamerad.map",
+   shared_libs: ["liblog", "libutils"],
+   vendor: true,
+}
+
+cc_binary {
+   name: "qcamerasvr-wrapper",
+   srcs: ["wrapper.c"],
+   stem: "qcamerasvr-wrapper",
    vendor: true,
 }

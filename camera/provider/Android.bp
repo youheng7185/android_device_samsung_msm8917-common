@@ -13,6 +13,22 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+cc_library_shared {
+    name: "libcamshim",
+    compile_multilib: "32",
+    proprietary: true,
+    vendor: true,
+    srcs: [
+        "camshim.cpp",
+    ],
+    cflags: [
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-Wall",
+        "-Wno-unused-parameter",
+    ],
+}
+
 cc_binary {
     name: "android.hardware.camera.provider@2.5-service.msm8917",
     defaults: [
@@ -24,6 +40,9 @@ cc_binary {
     srcs: [
         "SamsungCameraProvider.cpp",
         "service.cpp",
+    ],
+    required: [
+        "libcamshim",
     ],
     init_rc: ["android.hardware.camera.provider@2.5-service.msm8917.rc"],
     shared_libs: [

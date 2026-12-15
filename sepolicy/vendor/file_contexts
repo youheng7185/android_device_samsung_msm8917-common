@@ -16,6 +16,7 @@
 /(vendor|system/vendor)/bin/hdcp1prov          u:object_r:hdcp_exec:s0
 /(vendor|system/vendor)/bin/hdcp2p2prov        u:object_r:hdcp_exec:s0
 /(vendor|system/vendor)/bin/pm_proxy_helper    u:object_r:per_proxy_helper_exec:s0
+/(vendor|system/vendor)/bin/qcamerasvr-wrapper u:object_r:mm-qcamerad_exec:s0
 /(vendor|system/vendor)/bin/wlbtd              u:object_r:wlbtd_exec:s0
 /(vendor|system/vendor)/bin/wvkprov            u:object_r:wvkprov_exec:s0
 

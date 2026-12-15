@@ -28,9 +28,6 @@ using ::android::hardware::camera::provider::V2_5::implementation::
 class SamsungCameraProvider : public LegacyCameraProviderImpl_2_5 {
 public:
   SamsungCameraProvider();
-
-private:
-  std::vector<int> mExtraIDs;
 };
 
 #endif // SAMSUNG_CAMERA_PROVIDER_H

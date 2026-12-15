@@ -18,6 +18,8 @@
 
 #include "SamsungCameraProvider.h"
 
+#include <unistd.h>
+
 #include <algorithm>
 
 using ::android::NO_ERROR;
@@ -27,39 +29,9 @@ using ::android::hardware::hidl_string;
 using ::android::hardware::hidl_vec;
 using ::android::hardware::Void;
 
-const int kMaxCameraIdLen = 16;
-
 SamsungCameraProvider::SamsungCameraProvider()
     : LegacyCameraProviderImpl_2_5() {
-  mExtraIDs.push_back(0);
-  mExtraIDs.push_back(1);
-  if (!mInitFailed) {
-    for (int i : mExtraIDs) {
-      struct camera_info info;
-      auto rc = mModule->getCameraInfo(i, &info);
-
-      if (rc != NO_ERROR) {
-        continue;
-      }
-
-      if (checkCameraVersion(i, info) != OK) {
-        ALOGE("Camera version check failed!");
-        mModule.clear();
-        mInitFailed = true;
-        return;
-      }
-
-#ifdef SAMSUNG_CAMERA_DEBUG
-      ALOGI("ID=%d is at index %d", i, mNumberOfLegacyCameras);
-#endif
-
-      char cameraId[kMaxCameraIdLen];
-      snprintf(cameraId, sizeof(cameraId), "%d", i);
-      std::string cameraIdStr(cameraId);
-      mCameraStatusMap[cameraIdStr] = CAMERA_DEVICE_STATUS_PRESENT;
-
-      addDeviceNames(i);
-      mNumberOfLegacyCameras++;
-    }
+  if (mInitFailed) {
+    ALOGE("Camera provider initialization failed");
   }
 }

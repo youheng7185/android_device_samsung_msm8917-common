@@ -1,0 +1,7 @@
+cc_library_shared {
+    name: "libshim_android_hidl_base",
+    stem: "android.hidl.base@1.0",
+    srcs: ["shim.c"],
+    vendor: true,
+    compile_multilib: "32",
+}

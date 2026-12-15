@@ -110,7 +110,8 @@ PRODUCT_PACKAGES += \
 # Camera
 PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.5-service.msm8917 \
-    libshim_qcamerad
+    libshim_qcamerad \
+    qcamerasvr-wrapper
 
 # Control groups and task profiles
 PRODUCT_COPY_FILES += \
@@ -213,7 +214,7 @@ PRODUCT_PACKAGES += \
 # HIDL
 PRODUCT_PACKAGES += \
     libbacktrace_vendor \
-    android.hidl.base@1.0.vendor \
+    libshim_android_hidl_base \
     libhidltransport.vendor \
     libhidltransport \
     libhwbinder.vendor \
